@@ -1,0 +1,109 @@
+version: "3.1"
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - hi there
+    - good morning
+    - good afternoon
+    - hey there
+    - howdy
+    - greetings
+    - hello there
+    - hi I need help
+    - hello can you help me
+    - hey how are you
+    - good evening
+    - hi assistant
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you later
+    - take care
+    - thanks bye
+    - that is all for now
+    - I am done
+    - have a good day
+    - ok thank you bye
+    - talk to you later
+    - ok thanks
+    - bye bye
+    - good night
+    - cheers
+    - I will be going now
+
+- intent: order_status
+  examples: |
+    - where is my order
+    - what is the status of my order
+    - track my order [ORD-1234](order_id)
+    - I want to know about my order [ORD-5678](order_id)
+    - check order status
+    - my order [ORD-9012](order_id) has not arrived
+    - when will my order be delivered
+    - has my order been shipped
+    - order [ORD-3456](order_id) status please
+    - what happened to my order
+    - can you check order [ORD-7890](order_id)
+    - order status enquiry
+    - I placed an order and want to know its status
+    - my order is late
+    - where is my package
+
+- intent: return_request
+  examples: |
+    - I want to return my order
+    - how do I return a product
+    - I would like to return [laptop](product_name)
+    - return request for order [ORD-1111](order_id)
+    - I want to send back my purchase
+    - how to initiate a return
+    - return policy
+    - can I return this item
+    - I received a damaged product and want to return it
+    - return [headphones](product_name)
+    - I am not satisfied with the product want to return
+    - return merchandise
+    - I want to exchange this product
+    - how long does the return process take
+    - initiate return for [ORD-2222](order_id)
+
+- intent: escalate_to_agent
+  examples: |
+    - I want to talk to a human
+    - connect me to an agent
+    - speak to a real person
+    - transfer me to support staff
+    - I need human assistance
+    - agent please
+    - let me speak to someone
+    - I want to talk to customer support
+    - connect me to a live agent
+    - human support
+    - I am not happy with the bot response
+    - can I speak to a representative
+    - I need to talk to a person
+    - escalate my issue
+    - transfer to human
+
+- intent: complaint
+  examples: |
+    - I want to file a complaint
+    - I am very unhappy with the service
+    - this is unacceptable
+    - I want to raise a complaint
+    - poor service experience
+    - I am disappointed with my order
+    - bad customer service
+    - your service is terrible
+    - I have been waiting too long
+    - this is not acceptable
+    - I am extremely frustrated
+    - raise complaint
+    - lodge a formal complaint
+    - this happened again
+    - worst experience ever

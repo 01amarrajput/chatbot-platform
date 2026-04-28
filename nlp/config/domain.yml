@@ -1,0 +1,36 @@
+version: "3.1"
+intents:
+  - greet
+  - goodbye
+  - order_status
+  - return_request
+  - refund_status
+  - billing_enquiry
+  - product_information
+  - escalate_to_agent
+  - complaint
+  - nlu_fallback
+entities:
+  - order_id
+  - product_name
+  - date
+  - price
+  - email
+slots:
+  order_id:
+    type: text
+    mappings: [{type: from_entity, entity: order_id}]
+  product_name:
+    type: text
+    mappings: [{type: from_entity, entity: product_name}]
+responses:
+  utter_greet:
+    - text: "Hello! Welcome to customer support. How can I help you today?"
+  utter_goodbye:
+    - text: "Thank you for contacting us. Have a great day!"
+  utter_fallback:
+    - text: "I am sorry, I did not quite understand that. Could you please rephrase?"
+actions:
+  - action_check_order_status
+  - action_process_return
+  - action_escalate_to_agent

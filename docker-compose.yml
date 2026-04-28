@@ -1,0 +1,54 @@
+version: "3.8"
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: chatbot-mongodb
+    restart: unless-stopped
+    ports: ["27017:27017"]
+    volumes: [mongodb_data:/data/db]
+    networks: [chatbot-net]
+
+  redis:
+    image: redis:7-alpine
+    container_name: chatbot-redis
+    restart: unless-stopped
+    ports: ["6379:6379"]
+    networks: [chatbot-net]
+
+  rasa:
+    build: {context: ./nlp, dockerfile: ../docker/Dockerfile.rasa}
+    container_name: rasa-server
+    restart: unless-stopped
+    ports: ["5005:5005"]
+    volumes: [./nlp:/app, rasa_models:/app/models]
+    command: rasa run --enable-api --cors "*" --port 5005
+    networks: [chatbot-net]
+
+  backend:
+    build: {context: ., dockerfile: docker/Dockerfile.backend}
+    container_name: chatbot-backend
+    restart: unless-stopped
+    ports: ["5000:5000"]
+    env_file: [.env]
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/chatbot_platform
+      - REDIS_URL=redis://redis:6379
+      - RASA_SERVER_URL=http://rasa:5005
+    depends_on: [mongodb, redis, rasa]
+    networks: [chatbot-net]
+
+  frontend:
+    build: {context: ./frontend, dockerfile: ../docker/Dockerfile.frontend}
+    container_name: chatbot-frontend
+    restart: unless-stopped
+    ports: ["3000:80"]
+    depends_on: [backend]
+    networks: [chatbot-net]
+
+volumes:
+  mongodb_data:
+  rasa_models:
+
+networks:
+  chatbot-net:
+    driver: bridge
